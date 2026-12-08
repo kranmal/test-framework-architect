@@ -2,6 +2,9 @@
 
 Newest first. Each version is also a [GitHub release](https://github.com/kranmal/test-framework-architect/releases).
 
+## v0.1.15 (2026-12-08)
+Re-scan wording: review questions are asked one gap at a time, the fail-proof change is per gap and says which cases it does not exercise, install approval is read from Phase 2, and a flaky first run must be reported.
+
 ## v0.1.14 (2026-12-08)
 Docs folder with getting started, re-scan and example run, with screenshots; re-scan fixes: first re-scan starts automatically (Phase 8 writes the coverage map), the map lists all behaviours, baseline-commit start option, ask before changing shared files, prove each new test can fail.
 
