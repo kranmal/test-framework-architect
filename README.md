@@ -2,6 +2,15 @@
 
 A [Claude Code](https://claude.com/claude-code) skill that acts as a senior test automation architect and pair programmer. It guides you through building a production-grade test automation framework **one approved step at a time**: it asks before it assumes, explains trade-offs, and writes runnable code into your repo.
 
+## Documentation
+
+- [Getting started](docs/getting-started.md): install, the questions, the eight phases
+- [Re-scan](docs/rescan.md): check whether your tests cover what changed
+- [Example run](docs/example-run.md): what a real run produced, with screenshots
+- [Changelog](CHANGELOG.md)
+
+![Playwright HTML report from a framework built with this skill](docs/images/html-report.png)
+
 ## Re-scan an existing framework
 
 Already have a framework? Ask it to re-scan. It lists what changed in the app, checks which changes your tests cover, tells you about the gaps in plain English, and offers to write the missing tests. It only reads until you say yes.
@@ -98,6 +107,8 @@ skills/test-framework-architect/references/
   phases.md                                   spec for each of the 8 phases
   stack-matrix.md                             tool recommendations by language
   ci-github-actions.yml                       verified CI template
+docs/                                         getting started, re-scan guide, example run, screenshots
+CHANGELOG.md                                  what changed in each version
 scripts/validate.py                           repo checks (also run in CI)
 .github/workflows/validate.yml                CI for this repo
 ```
