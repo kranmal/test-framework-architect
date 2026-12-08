@@ -56,3 +56,4 @@ One-page Framework Owner's Guide: checklists for adding a test, page object, and
 
 ## Final deliverable
 Single consolidated `README.md`: clone and run locally in under 5 minutes, architecture at a glance, how to add a first test following conventions. Verify the quick-start commands.
+Also write `docs/coverage-map.md`: one line per behaviour the tests cover (behaviour, test name, date) and a "Last scanned at" line with the current commit hash (if the folder is a git repo) and today's date, so the first re-scan (see `rescan.md`) knows where to start.

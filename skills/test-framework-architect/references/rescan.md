@@ -6,7 +6,7 @@ Everything is read-only until the user approves creating tests. Speak in plain E
 
 ## 1. Find the starting point
 - If `docs/coverage-map.md` exists, use the "Last scanned at" commit or date recorded in it.
-- Otherwise ask one question: scan since a date, since a branch or tag, or since the last release. If the folder is not a git repo, ask the user to describe what changed, or point at the changed files.
+- Otherwise ask one question: scan since the first (baseline) commit, since a date, since a branch or tag, or since the last release. If the folder is not a git repo, ask the user to describe what changed, or point at the changed files.
 - Say what range you are scanning before you start.
 
 ## 2. List what changed
@@ -32,7 +32,9 @@ For each approved gap, follow the framework's existing conventions (its page obj
 - show the test, run it, show the real pass or fail output;
 - if it fails because the app is wrong, report it as a possible bug rather than weakening the test;
 - ask "Does this match how you'd actually test this flow? What's missing?" before the next one.
-Ask before downloading anything and before touching existing tests. Do not commit or push without an explicit yes.
+Ask before downloading anything, before changing existing tests, and before changing shared helpers, page objects or config (new files are fine; say which existing files you want to touch and why). If dependencies are not installed, say so and ask before installing them unless the user already approved installs in this framework's Phase 2. Do not commit or push without an explicit yes.
+- Ask the review question once per gap (one behaviour), even if it needs several test cases.
+- **Prove each new test can fail.** After it passes, show that it fails when the behaviour breaks: with the user's yes, make one small temporary change to the app (or its copy), run the test, show it failing, then restore the change exactly and run again to show it passes. If the app cannot be changed safely, say so and mark the test "passes, not proven to fail" in the coverage map.
 
 ## 7. Record the result
-Write or update `docs/coverage-map.md`: one line per behaviour (behaviour, status, test name, date), and a "Last scanned at" line with the commit hash and date. Add a line to `docs/decisions.md` for any new test conventions. Finish by telling the user what is now covered and what they chose to leave open.
+Write or update `docs/coverage-map.md`: one line per behaviour the framework tests, including behaviours that were already covered before this scan (behaviour, status, test name, date), and a "Last scanned at" line with the commit hash and date. Add a line to `docs/decisions.md` for any new test conventions. Finish by telling the user what is now covered and what they chose to leave open.
